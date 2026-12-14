@@ -311,3 +311,7 @@
 "Clipboard is empty." = "Clipboard is empty.";
 "Token imported and activated." = "Token imported and activated.";
 "Invalid or expired sandbox token." = "Invalid or expired sandbox token.";
+
+"Simulate cellular status" = "Simulate cellular status";
+"iOS 27 links custom names to fixed signal and network values, even in Airplane Mode. Turn this off and apply to restore live status and original names for both lines." = "iOS 27 links custom names to fixed signal and network values, even in Airplane Mode. Turn this off and apply to restore live status and original names for both lines.";
+"Apply to remove the previous cellular override. Saved names will stay in Facet only." = "Apply to remove the previous cellular override. Saved names will stay in Facet only.";

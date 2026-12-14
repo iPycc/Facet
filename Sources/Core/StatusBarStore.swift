@@ -25,6 +25,8 @@ enum StatusBarStoreError: LocalizedError {
 
 /// The user-facing override set. Each `…On` flag gates its value.
 struct StatusBarConfig: Equatable, Codable {
+    var simulateCellular = false
+    var cellularModeVersion = 1
     var carrierOn = false
     var carrier = ""
     var cellularType = 10
@@ -54,6 +56,8 @@ struct StatusBarConfig: Equatable, Codable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
+        cellularModeVersion = try c.decodeIfPresent(Int.self, forKey: .cellularModeVersion) ?? 0
+        simulateCellular = try c.decodeIfPresent(Bool.self, forKey: .simulateCellular) ?? false
         carrierOn = try c.decodeIfPresent(Bool.self, forKey: .carrierOn) ?? false
         carrier = try c.decodeIfPresent(String.self, forKey: .carrier) ?? ""
         cellularType = try c.decodeIfPresent(Int.self, forKey: .cellularType) ?? 10
@@ -90,12 +94,14 @@ struct StatusBarConfig: Equatable, Codable {
         (carrierOn && !carrier.isEmpty) || (secondaryCarrierOn && !secondaryCarrier.isEmpty)
     }
 
+    var hasStaticCellular: Bool {
+        simulateCellular && (hasCarrierName || gsmOn || secondaryGsmOn)
+    }
+
     var hasAnyArchiveOverride: Bool {
-        hasCarrierName
+        hasStaticCellular
             || (timeOn && !time.isEmpty)
             || batteryOn
-            || gsmOn
-            || secondaryGsmOn
             || wifiOn
             || (breadcrumbOn && !breadcrumb.isEmpty)
             || hasHiddenIcons
@@ -105,7 +111,12 @@ struct StatusBarConfig: Equatable, Codable {
     /// go through validation instead of triggering a restore.
     func restoresLastHiddenIcon(from previous: StatusBarConfig) -> Bool {
         previous.hasHiddenIcons && !hasAnyArchiveOverride
-            && !carrierOn && !secondaryCarrierOn && !timeOn && !breadcrumbOn
+            && !(simulateCellular && (carrierOn || secondaryCarrierOn)) && !timeOn && !breadcrumbOn
+    }
+
+    func removesLastCellularOverride(from previous: StatusBarConfig) -> Bool {
+        previous.hasStaticCellular && !hasAnyArchiveOverride
+            && !(simulateCellular && (carrierOn || secondaryCarrierOn)) && !timeOn && !breadcrumbOn
     }
 
     func toNative() -> FacetStatusBarConfig {
@@ -242,8 +253,8 @@ final class StatusBarStore {
         try? fm.removeItem(at: archiveBackupURL)
     }
 
-    /// Undo the active archive when the user turns off the last hidden icon.
-    func restoreIconArchive(log: (String) -> Void) throws {
+    /// Remove the archive when the last icon or cellular override is disabled.
+    func removeActiveArchive(log: (String) -> Void) throws {
         try Hotd0g.remove(archiveFile)
         guard try Hotd0g.readOptional(archiveFile) == nil else {
             throw StatusBarStoreError.io(L("verification failed: StatusBarOverrides.archive"))
@@ -325,30 +336,40 @@ final class StatusBarModel: ObservableObject {
     var hasBackup: Bool { StatusBarStore.shared.hasBackup }
 
     // Saved preferences can outlive the archive or come from a previous encoder.
+    var removingCellular: Bool {
+        usesArchive && applied.hasStaticCellular && !config.hasStaticCellular
+    }
+
     var canApply: Bool {
-        config != applied || (usesArchive && config.hasCarrierName)
+        config != applied || (usesArchive && config.hasStaticCellular)
     }
 
     init() {
         if let saved = loadConfig() {
             config = saved
             applied = saved
+            if usesArchive && saved.cellularModeVersion == 0 {
+                applied.simulateCellular = saved.hasCarrierName || saved.gsmOn || saved.secondaryGsmOn
+                config.cellularModeVersion = 1
+                applied.cellularModeVersion = 1
+            }
         }
     }
 
     func apply() async {
         guard !busy else { return }
         let desired = config
-        let restoringIcons = usesArchive && desired.restoresLastHiddenIcon(from: applied)
+        let removingArchive = usesArchive && (desired.restoresLastHiddenIcon(from: applied)
+            || desired.removesLastCellularOverride(from: applied))
         busy = true
-        busyTitle = restoringIcons ? L("Restoring…") : L("Applying changes…")
+        busyTitle = removingArchive ? L("Restoring…") : L("Applying changes…")
         log = []
         let collector = LineCollector()
         let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
             do {
                 let store = StatusBarStore.shared
-                if restoringIcons {
-                    try store.restoreIconArchive(log: { collector.add($0) })
+                if removingArchive {
+                    try store.removeActiveArchive(log: { collector.add($0) })
                 } else {
                     try store.apply(desired, log: { collector.add($0) })
                 }
@@ -364,7 +385,7 @@ final class StatusBarModel: ObservableObject {
         case .success:
             applied = desired
             saveConfig(desired)
-            if restoringIcons {
+            if removingArchive {
                 offerRespring = false
                 alertMessage = L("Original status bar restored. Restart your device without refreshing SpringBoard.")
                 return

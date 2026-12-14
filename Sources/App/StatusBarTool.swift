@@ -12,40 +12,52 @@ struct StatusBarTool: View {
     var body: some View {
         List {
             Section {
-                Toggle(L("Carrier name"), isOn: $model.config.carrierOn)
-                if model.config.carrierOn {
-                    TextField(L("Carrier text"), text: $model.config.carrier)
-                        .textInputAutocapitalization(.never)
-                }
-                Toggle(L("Second SIM name"), isOn: $model.config.secondaryCarrierOn)
-                if model.config.secondaryCarrierOn {
-                    TextField(L("Carrier text"), text: $model.config.secondaryCarrier)
-                        .textInputAutocapitalization(.never)
-                }
                 if model.usesArchive {
-                    Picker(L("Network type"), selection: $model.config.cellularType) {
-                        Text("5G").tag(10)
-                        Text("5GA").tag(15)
-                        Text("5G+").tag(11)
-                        Text("5G UW").tag(12)
-                        Text("5G UC").tag(13)
-                        Text("5GE").tag(7)
-                        Text("4G").tag(5)
-                        Text("LTE").tag(6)
-                        Text("LTE-A").tag(8)
-                        Text("LTE+").tag(9)
-                        Text("3G").tag(4)
-                        Text("EDGE").tag(3)
-                        Text("GPRS").tag(2)
-                        Text("1x").tag(1)
-                        Text(L("Satellite")).tag(14)
-                        Text(L("None")).tag(0)
+                    Toggle(L("Simulate cellular status"), isOn: $model.config.simulateCellular)
+                }
+                if !model.usesArchive || model.config.simulateCellular {
+                    Toggle(L("Carrier name"), isOn: $model.config.carrierOn)
+                    if model.config.carrierOn {
+                        TextField(L("Carrier text"), text: $model.config.carrier)
+                            .textInputAutocapitalization(.never)
+                    }
+                    Toggle(L("Second SIM name"), isOn: $model.config.secondaryCarrierOn)
+                    if model.config.secondaryCarrierOn {
+                        TextField(L("Carrier text"), text: $model.config.secondaryCarrier)
+                            .textInputAutocapitalization(.never)
+                    }
+                    if model.usesArchive {
+                        Picker(L("Network type"), selection: $model.config.cellularType) {
+                            Text("5G").tag(10)
+                            Text("5GA").tag(15)
+                            Text("5G+").tag(11)
+                            Text("5G UW").tag(12)
+                            Text("5G UC").tag(13)
+                            Text("5GE").tag(7)
+                            Text("4G").tag(5)
+                            Text("LTE").tag(6)
+                            Text("LTE-A").tag(8)
+                            Text("LTE+").tag(9)
+                            Text("3G").tag(4)
+                            Text("EDGE").tag(3)
+                            Text("GPRS").tag(2)
+                            Text("1x").tag(1)
+                            Text(L("Satellite")).tag(14)
+                            Text(L("None")).tag(0)
+                        }
                     }
                 }
             } header: {
                 Text(L("Carrier"))
             } footer: {
-                Text(L("Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device."))
+                if model.usesArchive {
+                    Text(L("iOS 27 links custom names to fixed signal and network values, even in Airplane Mode. Turn this off and apply to restore live status and original names for both lines."))
+                    if model.removingCellular {
+                        Text(L("Apply to remove the previous cellular override. Saved names will stay in Facet only."))
+                    }
+                } else {
+                    Text(L("Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device."))
+                }
             }
 
             Section {
@@ -65,16 +77,18 @@ struct StatusBarTool: View {
             }
 
             Section {
-                Toggle(L("Cellular bars"), isOn: $model.config.gsmOn)
-                if model.config.gsmOn {
-                    Stepper(value: $model.config.gsmBars, in: 0...4) {
-                        LabeledContent(L("Bars"), value: "\(model.config.gsmBars)")
+                if !model.usesArchive || model.config.simulateCellular {
+                    Toggle(L("Cellular bars"), isOn: $model.config.gsmOn)
+                    if model.config.gsmOn {
+                        Stepper(value: $model.config.gsmBars, in: 0...4) {
+                            LabeledContent(L("Bars"), value: "\(model.config.gsmBars)")
+                        }
                     }
-                }
-                Toggle(L("Second SIM bars"), isOn: $model.config.secondaryGsmOn)
-                if model.config.secondaryGsmOn {
-                    Stepper(value: $model.config.secondaryGsmBars, in: 0...4) {
-                        LabeledContent(L("Bars"), value: "\(model.config.secondaryGsmBars)")
+                    Toggle(L("Second SIM bars"), isOn: $model.config.secondaryGsmOn)
+                    if model.config.secondaryGsmOn {
+                        Stepper(value: $model.config.secondaryGsmBars, in: 0...4) {
+                            LabeledContent(L("Bars"), value: "\(model.config.secondaryGsmBars)")
+                        }
                     }
                 }
                 Toggle(L("Wi-Fi bars"), isOn: $model.config.wifiOn)
