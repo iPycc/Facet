@@ -98,6 +98,16 @@ struct StatusBarTool: View {
             }
 
             Section {
+                NavigationLink {
+                    CellularDiagnosticsView()
+                } label: {
+                    Label(L("Dual SIM diagnostics"), systemImage: "simcard.2")
+                }
+            } footer: {
+                Text(L("Check which line provides mobile data and how its radio technology changes."))
+            }
+
+            Section {
                 Button(role: .destructive) {
                     Task { await model.restoreOriginal() }
                 } label: {

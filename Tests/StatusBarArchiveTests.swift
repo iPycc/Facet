@@ -37,6 +37,7 @@ enum StatusBarArchiveTests {
         let xml = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
         check(xml, primary: nil, secondary: config.secondaryCarrier)
         precondition(StatusBarArchive.carrierNames(from: Data("invalid".utf8)) == nil)
+        checkCellularSession()
         print("Status bar archive checks passed")
     }
 
@@ -100,6 +101,31 @@ enum StatusBarArchiveTests {
         precondition(btObjs.contains { $0["$classname"] as? String == "STStatusBarDataBluetoothEntry" })
         precondition(btObjs.contains { $0["bluetoothEntry"] != nil })
         precondition(btObjs.contains { $0["state"] as? Int == 0 && $0["batteryEntry"] != nil && $0["enabled"] as? Bool == false })
+    }
+
+    private static func checkCellularSession() {
+        var session = CellularSession()
+        let radios = ["lineB": "NR", "lineA": "LTE"]
+        session.update(radios: radios, dataService: "lineA")
+        precondition(session.lines.map(\.id) == [1, 2])
+        session.update(radios: radios, dataService: "lineB")
+        precondition(session.lines.map(\.id) == [2, 1])
+        precondition(session.lines.map(\.isData) == [true, false])
+        session.update(radios: radios, dataService: "lineB")
+        precondition(session.history.count == 2)
+
+        session.update(radios: [:], dataService: "lineB")
+        precondition(session.lines.isEmpty)
+        session.update(radios: ["lineB": "LTE"], dataService: nil)
+        precondition(session.lines == [.init(id: 2, technology: "LTE", isData: false)])
+        session.update(radios: ["lineC": "NR"], dataService: "lineC")
+        precondition(session.lines.first?.id == 3)
+
+        for n in 0..<20 {
+            session.update(radios: ["lineC": n.isMultiple(of: 2) ? "LTE" : "NR"], dataService: "lineC")
+        }
+        precondition(session.history.count == 12)
+        precondition(session.lines.first?.technology == "NR")
     }
 
     private static func check(_ data: Data, primary: String?, secondary: String?) {

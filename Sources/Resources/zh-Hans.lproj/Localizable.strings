@@ -311,3 +311,15 @@
 "Clipboard is empty." = "剪贴板为空。";
 "Token imported and activated." = "Token 已导入并激活。";
 "Invalid or expired sandbox token." = "无效或已失效的沙盒 Token。";
+
+"Dual SIM diagnostics" = "双卡实测";
+"Check which line provides mobile data and how its radio technology changes." = "查看当前数据线路及各线路的网络制式变化。";
+"Registered lines" = "已注册网络的线路";
+"Session alias" = "本次测试的别名";
+"No registered radio service reported" = "系统未报告已注册的蜂窝网络";
+"Aliases appear only here until you leave. Numbers track service identifiers during this session. A SIM change can reuse an identifier." = "别名仅在本页显示，退出后清除。编号按本次测试的线路标识分配，换卡后系统可能复用标识。";
+"Recent changes · newest first" = "最近变化（最新在前）";
+"Switch mobile data lines in Settings, then return here. Missing radio data alone cannot identify Airplane Mode." = "在“设置”中切换蜂窝数据线路，然后返回本页。仅凭缺少网络数据无法判断是否开了飞行模式。";
+"Refresh lines" = "刷新线路";
+"Line" = "线路";
+"Mobile data" = "当前数据卡";

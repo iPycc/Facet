@@ -311,3 +311,15 @@
 "Clipboard is empty." = "剪貼簿為空。";
 "Token imported and activated." = "Token 已匯入並啟用。";
 "Invalid or expired sandbox token." = "無效或已失效的沙盒 Token。";
+
+"Dual SIM diagnostics" = "雙卡實測";
+"Check which line provides mobile data and how its radio technology changes." = "查看目前的行動數據線路及各線路的網路類型變化。";
+"Registered lines" = "已註冊網路的線路";
+"Session alias" = "本次測試的別名";
+"No registered radio service reported" = "系統未回報已註冊的行動網路";
+"Aliases appear only here until you leave. Numbers track service identifiers during this session. A SIM change can reuse an identifier." = "別名僅在本頁顯示，離開後清除。編號依本次測試的線路識別碼分配，換卡後系統可能重複使用識別碼。";
+"Recent changes · newest first" = "最近變化（最新在前）";
+"Switch mobile data lines in Settings, then return here. Missing radio data alone cannot identify Airplane Mode." = "在「設定」中切換行動數據線路，再返回本頁。僅憑缺少網路資料無法判斷是否開啟飛航模式。";
+"Refresh lines" = "重新整理線路";
+"Line" = "線路";
+"Mobile data" = "目前數據卡";

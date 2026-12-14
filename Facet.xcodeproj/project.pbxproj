@@ -16,6 +16,7 @@
 		18D14991A74833E2DBD49B8C /* Hotd0g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E22F74BC6AD00DF4280A611 /* Hotd0g.swift */; };
 		1AD14646B3806056D6BE25FD /* StoredFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A901B6C8D5B4A624211500AA /* StoredFile.swift */; };
 		296489728F3CF7592698760E /* StatusBar.m in Sources */ = {isa = PBXBuildFile; fileRef = DE98B3D6F973884B75323BBF /* StatusBar.m */; };
+		AD25FE3FC324472F949BA75C /* CellularSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31503FB560F46C7A22BF1B0 /* CellularSession.swift */; };
 		2E85C5362314676F4E50A8EA /* StatusBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B5B91F013C23DF0B021F21 /* StatusBarStore.swift */; };
 		33546FB8B2B8CF3537C2B38B /* BadgeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C9C63BEF70B3C9C2B8B5B6 /* BadgeIntents.swift */; };
 		33EE1D91A4B2B9490B9C60F1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D1894754A3B4CBF02899246 /* Assets.xcassets */; };
@@ -45,6 +46,7 @@
 		AFD4A92BC85BF1E4F412A0E9 /* StatusBarArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 316DF35F220A66DDD766E1FE /* StatusBarArchive.swift */; };
 		AFE01190261A73C02723E6C4 /* BackupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46EAB6B5AE9ACBB39B983422 /* BackupsView.swift */; };
 		B7881E8E635E897D1D715D1A /* PlistStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BD7E05733642CF9D53C6AAC /* PlistStore.swift */; };
+		000E945A6B20453A8098D1C1 /* CellularDiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D751E1B00924DF9918E17C3 /* CellularDiagnosticsView.swift */; };
 		B8EEBCC5B59155CAA2F743F6 /* StatusBarTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D28630E1D6DECD785C8F68 /* StatusBarTool.swift */; };
 		BAC798C3B1DCEBF18E65975D /* Hotd0gShim.m in Sources */ = {isa = PBXBuildFile; fileRef = 5C6EF8D3FCB244417293861E /* Hotd0gShim.m */; };
 		DB659D508F2B9C117B4C8DB6 /* BadgeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C9C63BEF70B3C9C2B8B5B6 /* BadgeIntents.swift */; };
@@ -91,6 +93,7 @@
 		2F54F89C6571B5D2F06F1111 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		2FFEC38598ABB84033F0C509 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		316DF35F220A66DDD766E1FE /* StatusBarArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarArchive.swift; sourceTree = "<group>"; };
+		D31503FB560F46C7A22BF1B0 /* CellularSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellularSession.swift; sourceTree = "<group>"; };
 		32B5B91F013C23DF0B021F21 /* StatusBarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarStore.swift; sourceTree = "<group>"; };
 		3563C1EE5E564BFBB502268E /* IconThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconThemeStore.swift; sourceTree = "<group>"; };
 		46EAB6B5AE9ACBB39B983422 /* BackupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupsView.swift; sourceTree = "<group>"; };
@@ -101,6 +104,7 @@
 		5CA7B7A57341DF27A1FAE321 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		5D1894754A3B4CBF02899246 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6B5659DD4E202DD2B130BCFA /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		6D751E1B00924DF9918E17C3 /* CellularDiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellularDiagnosticsView.swift; sourceTree = "<group>"; };
 		73D28630E1D6DECD785C8F68 /* StatusBarTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarTool.swift; sourceTree = "<group>"; };
 		74DEF956E01DAC6728F07149 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		7B6F39FD2ADF01F158159CAE /* CardFace-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CardFace-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -143,6 +147,7 @@
 				C685D06B7397B3980BE30198 /* Skins.swift */,
 				2A322D1426AB51228171DA31 /* SpringBoard.swift */,
 				316DF35F220A66DDD766E1FE /* StatusBarArchive.swift */,
+				D31503FB560F46C7A22BF1B0 /* CellularSession.swift */,
 				32B5B91F013C23DF0B021F21 /* StatusBarStore.swift */,
 				A901B6C8D5B4A624211500AA /* StoredFile.swift */,
 				1097748D7EC9B75715A7F8D0 /* ToneStore.swift */,
@@ -211,6 +216,7 @@
 				B796EC12462A1529BB2971AB /* NeoSpringView.swift */,
 				C9D4428F6890FF02E2A89F88 /* RootView.swift */,
 				D624DD5F6D8E7691A16B7DEC /* SpringBoardTool.swift */,
+				6D751E1B00924DF9918E17C3 /* CellularDiagnosticsView.swift */,
 				73D28630E1D6DECD785C8F68 /* StatusBarTool.swift */,
 				E5CE4760FCE12B3150EE74BE /* TemporaryExport.swift */,
 				BCB932D92C6B23078511B896 /* ToolsView.swift */,
@@ -388,7 +394,9 @@
 				FC00280B7C1164BB3FBD555B /* SpringBoardTool.swift in Sources */,
 				296489728F3CF7592698760E /* StatusBar.m in Sources */,
 				AFD4A92BC85BF1E4F412A0E9 /* StatusBarArchive.swift in Sources */,
+				AD25FE3FC324472F949BA75C /* CellularSession.swift in Sources */,
 				2E85C5362314676F4E50A8EA /* StatusBarStore.swift in Sources */,
+				000E945A6B20453A8098D1C1 /* CellularDiagnosticsView.swift in Sources */,
 				B8EEBCC5B59155CAA2F743F6 /* StatusBarTool.swift in Sources */,
 				1AD14646B3806056D6BE25FD /* StoredFile.swift in Sources */,
 				162D4DD89C11AAA36D479027 /* TemporaryExport.swift in Sources */,
