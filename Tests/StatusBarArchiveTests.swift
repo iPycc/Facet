@@ -6,6 +6,7 @@ import Foundation
 enum StatusBarArchiveTests {
     static func main() throws {
         try checkHiddenIcons()
+        try checkLiveCellular()
         let names: [String?] = ["Primary", "电信🌏", String(repeating: "星", count: 70), nil]
         let bars: [Int?] = [nil, 0, 4]
         for primary in names {
@@ -24,6 +25,7 @@ enum StatusBarArchiveTests {
 
         // Mixed archives should not require unarchiving unrelated system classes.
         var config = StatusBarConfig()
+        config.simulateCellular = true
         config.secondaryCarrierOn = true
         config.secondaryCarrier = "Secondary"
         config.batteryOn = true
@@ -38,6 +40,26 @@ enum StatusBarArchiveTests {
         check(xml, primary: nil, secondary: config.secondaryCarrier)
         precondition(StatusBarArchive.carrierNames(from: Data("invalid".utf8)) == nil)
         print("Status bar archive checks passed")
+    }
+
+    private static func checkLiveCellular() throws {
+        let legacy = Data(#"{"carrierOn":true,"carrier":"A","secondaryCarrierOn":true,"secondaryCarrier":"B","cellularType":10,"gsmOn":true,"secondaryGsmOn":true}"#.utf8)
+        var live = try JSONDecoder().decode(StatusBarConfig.self, from: legacy)
+        precondition(!live.simulateCellular && !live.hasAnyArchiveOverride)
+        var previous = live
+        previous.simulateCellular = true
+        precondition(live.removesLastCellularOverride(from: previous))
+        live.batteryOn = true
+        precondition(!live.removesLastCellularOverride(from: previous))
+        let data = StatusBarArchive.data(from: live)!
+        check(data, primary: nil, secondary: nil)
+        let plist = try PropertyListSerialization.propertyList(from: data, format: nil) as! [String: Any]
+        let entries = (plist["$objects"] as! [Any]).compactMap { $0 as? [String: Any] }
+        precondition(entries.contains { $0["mainBatteryEntry"] != nil })
+        for key in ["cellularEntry", "secondaryCellularEntry", "timeEntry", "shortTimeEntry", "wifiEntry"] {
+            precondition(!entries.contains { $0[key] != nil })
+        }
+        precondition(!entries.contains { $0["$classname"] as? String == "STStatusBarDataCellularEntry" })
     }
 
     private static func checkHiddenIcons() throws {
@@ -62,6 +84,7 @@ enum StatusBarArchiveTests {
         var previous = StatusBarConfig()
         previous.hideVPN = true
         var desired = StatusBarConfig()
+        desired.simulateCellular = true
         desired.carrierOn = true
         precondition(!desired.restoresLastHiddenIcon(from: previous))
         desired.carrier = "Primary"
@@ -82,6 +105,7 @@ enum StatusBarArchiveTests {
         // Verify cellular network type encoding and clamping (0...15).
         for (raw, expected) in [(-1, 0), (0, 0), (5, 5), (10, 10), (15, 15), (99, 15)] {
             var cfg = StatusBarConfig()
+            cfg.simulateCellular = true
             cfg.carrierOn = true
             cfg.carrier = "Facet"
             cfg.cellularType = raw

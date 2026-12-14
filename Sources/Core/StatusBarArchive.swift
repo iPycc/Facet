@@ -227,17 +227,21 @@ enum StatusBarArchive {
             return add(.dict(pairs))
         }
 
-        let hasPrimaryCellular = (config.carrierOn && !config.carrier.isEmpty) || config.gsmOn
-        if hasPrimaryCellular {
-            let name = config.carrierOn ? config.carrier : nil
-            let bars = config.gsmOn ? config.gsmBars : nil
-            dataPairs.append(("cellularEntry", .uid(addCellular(name, bars: bars, type: config.cellularType))))
-        }
-        if (config.secondaryCarrierOn && !config.secondaryCarrier.isEmpty) || config.secondaryGsmOn {
-            let name = config.secondaryCarrierOn ? config.secondaryCarrier : nil
-            let bars = config.secondaryGsmOn ? config.secondaryGsmBars : nil
-            let secondaryType = hasPrimaryCellular ? 0 : config.cellularType
-            dataPairs.append(("secondaryCellularEntry", .uid(addCellular(name, bars: bars, type: secondaryType))))
+        // iOS 27 replaces the whole entry. Omitting just the numeric keys does
+        // not request live signal values. Native mode must omit both objects.
+        if config.hasStaticCellular {
+            let hasPrimaryCellular = (config.carrierOn && !config.carrier.isEmpty) || config.gsmOn
+            if hasPrimaryCellular {
+                let name = config.carrierOn ? config.carrier : nil
+                let bars = config.gsmOn ? config.gsmBars : nil
+                dataPairs.append(("cellularEntry", .uid(addCellular(name, bars: bars, type: config.cellularType))))
+            }
+            if (config.secondaryCarrierOn && !config.secondaryCarrier.isEmpty) || config.secondaryGsmOn {
+                let name = config.secondaryCarrierOn ? config.secondaryCarrier : nil
+                let bars = config.secondaryGsmOn ? config.secondaryGsmBars : nil
+                let secondaryType = hasPrimaryCellular ? 0 : config.cellularType
+                dataPairs.append(("secondaryCellularEntry", .uid(addCellular(name, bars: bars, type: secondaryType))))
+            }
         }
         if config.timeOn && !config.time.isEmpty {
             let entryIdx = addStringEntry(config.time)
@@ -303,6 +307,7 @@ enum StatusBarArchive {
     static func data(primaryCarrier: String?, secondaryCarrier: String?,
                      primaryBars: Int?, secondaryBars: Int?) -> Data? {
         var cfg = StatusBarConfig()
+        cfg.simulateCellular = true
         if let primaryCarrier, !primaryCarrier.isEmpty {
             cfg.carrierOn = true
             cfg.carrier = primaryCarrier

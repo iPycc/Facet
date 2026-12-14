@@ -311,3 +311,7 @@
 "Clipboard is empty." = "剪贴板为空。";
 "Token imported and activated." = "Token 已导入并激活。";
 "Invalid or expired sandbox token." = "无效或已失效的沙盒 Token。";
+
+"Simulate cellular status" = "模拟蜂窝状态";
+"iOS 27 links custom names to fixed signal and network values, even in Airplane Mode. Turn this off and apply to restore live status and original names for both lines." = "iOS 27 的自定义名称会固定信号和网络制式，飞行模式下也可能显示。关闭模拟并应用，可恢复两张卡的实时状态和原始名称。";
+"Apply to remove the previous cellular override. Saved names will stay in Facet only." = "点击“应用”移除旧的蜂窝覆盖。自定义名称仅保留在 Facet 中。";
