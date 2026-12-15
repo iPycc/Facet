@@ -311,3 +311,15 @@
 "Clipboard is empty." = "Clipboard is empty.";
 "Token imported and activated." = "Token imported and activated.";
 "Invalid or expired sandbox token." = "Invalid or expired sandbox token.";
+
+"Dual SIM diagnostics" = "Dual SIM diagnostics";
+"Check which line provides mobile data and how its radio technology changes." = "Check which line provides mobile data and how its radio technology changes.";
+"Registered lines" = "Registered lines";
+"Session alias" = "Session alias";
+"No registered radio service reported" = "No registered radio service reported";
+"Aliases appear only here until you leave. Numbers track service identifiers during this session. A SIM change can reuse an identifier." = "Aliases appear only here until you leave. Numbers track service identifiers during this session. A SIM change can reuse an identifier.";
+"Recent changes · newest first" = "Recent changes · newest first";
+"Switch mobile data lines in Settings, then return here. Missing radio data alone cannot identify Airplane Mode." = "Switch mobile data lines in Settings, then return here. Missing radio data alone cannot identify Airplane Mode.";
+"Refresh lines" = "Refresh lines";
+"Line" = "Line";
+"Mobile data" = "Mobile data";
